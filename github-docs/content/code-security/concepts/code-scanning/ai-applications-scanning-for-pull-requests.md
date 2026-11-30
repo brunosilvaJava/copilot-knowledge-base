@@ -19,7 +19,7 @@ AI applications scanning uses an LLM-based detection approach instead of CodeQL.
 
 The detector analyzes pull requests for code patterns and data flows that can expose AI applications to indirect prompt injection, sensitive information disclosure, or excessive agency.
 
-Scans run when a pull request is created and after each new commit.
+Scans run when a pull request that targets the repository's default branch or a protected branch is created, and after each new push to those branches. For more information, see [About Protected Branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [About Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
 
 ## How findings appear on pull requests
 
@@ -28,7 +28,7 @@ Findings from AI applications scanning appear as pull request comments, the same
 * "AI app" label and thumbs up/down feedback control
 * A dismiss button
 
-As with AI Scan, these findings are advisory. They don't block a pull request from being merged.
+As with AI Scan for pull requests, these findings are advisory. They don't block a pull request from being merged.
 
 Copilot Autofix suggestions are generated automatically for findings from this detector. This behavior is independent of the Code Scanning Autofix setting, which controls Copilot Autofix for CodeQL results.
 
@@ -38,7 +38,7 @@ During public preview, AI applications scanning only detects indirect prompt inj
 
 This detector covers pull requests only. It doesn't scan your full repository or existing backlog for AI application risks.
 
-As with AI Scan for pull requests, this detector doesn't run on pull requests from forks or pull requests created by Dependabot, and its findings can't be used in rulesets to enforce merge requirements.
+As with AI Scan for pull requests, this detector only runs on pull requests that target the default branch or a protected branch. It doesn't run on pull requests from forks or pull requests created by Dependabot, and its findings can't be used in rulesets to enforce merge requirements.
 
 ## How to enable AI applications scanning
 
