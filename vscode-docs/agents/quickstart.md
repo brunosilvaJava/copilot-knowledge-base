@@ -2,13 +2,13 @@
 
 In this quickstart, you use an AI agent in {% data variables.product.prodname_vscode %} to build a small web app from a natural-language prompt. You then review the generated code, let the agent validate the app with browser tools, and verify the result yourself.
 
-The app uses a single HTML file, so you don't need to install runtimes or build tools.
+This is the fastest hands-on introduction to agents. The app uses a single HTML file, so you don't need Git, runtimes, or build tools. For a longer walkthrough that includes Git and switching between the {% data variables.copilot.agents_window %} and the {% data variables.copilot.chat_view %}, see [Build, refine, and commit an app](agents-tutorial.md).
 
 ## Prerequisites
 
 * [Download and install {% data variables.product.prodname_vscode %}](/download).
 
-* [Set up {% data variables.product.prodname_copilot %} in {% data variables.product.prodname_vscode_shortname %}](https://code.visualstudio.com/docs/setup/copilot).
+* [Set up {% data variables.product.prodname_copilot %} in {% data variables.product.prodname_vscode_shortname %}](https://code.visualstudio.com/docs/setup/copilot) if you haven't signed in yet, then return here for Step 1.
 
     This quickstart uses {% data variables.product.prodname_copilot_short %} with the recommended session settings shown below. You don't need to compare models or configure additional tools first.
 
@@ -236,7 +236,5 @@ When you no longer need the app, run these steps to clean up your local resource
 ## Next steps
 
 * [Apply the workflow to a bounded task in your own project](best-practices.md#apply-the-workflow-to-your-project).
+* [Build, refine, and commit an app with Git across agent interfaces](agents-tutorial.md).
 * [Explore a codebase without changing files](guides/explore-a-codebase.md).
-* [Build a complete app and learn the editor, browser, and source control workflows](agents-tutorial.md).
-* [Review the recommended security baseline](run/security.md#recommended-security-baseline).
-* [Choose between Fusion, Auto, and individual models for your tasks](guides/choose-a-model.md).
