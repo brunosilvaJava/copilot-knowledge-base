@@ -27,6 +27,8 @@ If the list isn't visible in the {% data variables.copilot.chat_view %}, right-c
 
 With [editor worktree support](../chat-view.md#work-in-separate-worktrees) `feature(editor-worktrees)` enabled, opening a chat can also switch the editor's folder location to that chat's worktree. Check **Folder Location** in the Status Bar before editing or running commands.
 
+**TIP:** When returning to a session after a day or more, check the current Git branch and pending changes before sending a follow-up. [Pin ongoing multi-day sessions](organize-sessions.md#pin-and-group-sessions) so they stay at the top of your list, and run `/compact` if earlier history is stale or noisy.
+
 ### Find a missing session
 
 Check these items before creating a replacement session:
@@ -49,9 +51,18 @@ For a supported {% data variables.product.prodname_copilot_short %} session with
 * **From the {% data variables.copilot.agents_window %}**: Select **Open in Editor** in the title bar. The editor opens the project with the session available in the {% data variables.copilot.chat_view %}.
 * **From the {% data variables.copilot.chat_view %}**: Select **Open in Agents Window** from the view's **...** menu.
 
-From an SSH, WSL, or tunnel editor window, opening the {% data variables.copilot.agents_window %} selects the same remote and folder. For remote Dev Containers, it selects the source folder on that remote.
+For local [multi-root workspaces](../agents-window.md#work-across-multiple-folders-and-workspaces):
 
-Supported tunnel connections can also reopen the same session in either window. For SSH, WSL, and project Dev Containers, switching windows currently opens the folder without continuing the session. For [standalone Dev Containers](../dev-containers.md#create-a-container-without-a-project-experimental), **Open in Editor** can open the workspace and continue a supported session when the extension and Docker requirements are met.
+* **Open in Agents**: Selects the named workspace when `setting(sessions.workspaces.enabled)` is enabled `feature(agents-window-workspaces)` for a saved `.code-workspace` window, or hands off all folders to the new-session composer for unsaved multi-root windows and when workspaces are disabled.
+* **Open in Editor**: Focuses or reopens the `.code-workspace` editor window when the session's folders still match the workspace file. If folders were added or changed, **Open in Editor** opens a new editor window with all of the session's folders.
+* **Untrusted workspaces**: Running **Open in Agents** from a Restricted Mode workspace without an active draft opens a Quick Chat instead of preselecting the untrusted workspace.
+* **Known limits**: Remote multi-root windows (SSH, WSL, or tunnels) hand off only the first folder, and **Open in Editor** opens the folder rather than the `.code-workspace` file. Handing off an active chat draft keeps only the draft's single folder.
+
+From an SSH, WSL, or tunnel editor window, opening the {% data variables.copilot.agents_window %} selects the same remote and folder.
+
+Supported tunnel connections can also reopen the same session in either window. From a Dev Container editor window, **Open in Agents Window** opens a supported chat from the running container when it uses the folder's default configuration. See [continue chats from Dev Container editor windows](../dev-containers.md#continue-chats-from-dev-container-editor-windows) for fallback cases and automatic discovery. For SSH and WSL windows, and when you select **Open in Editor** from a project Dev Container, switching windows opens the folder without continuing the session.
+
+For [standalone Dev Containers](../dev-containers.md#create-a-container-without-a-project-experimental), **Open in Editor** can open the workspace and continue a supported session. This requires the Dev Containers extension pre-release, version 0.478.0 or later. For a container on WSL, the action is available only when this computer's Docker engine can access the environment's volume, as with a shared Docker Desktop engine. A separate Docker engine running only inside WSL isn't supported by this action.
 
 To change the harness instead, see [Continue with a different harness](../agent-harnesses.md#continue-with-a-different-harness).
 
@@ -81,7 +92,17 @@ For an external {% data variables.product.prodname_openai_codex_short %} session
 
 If the session's context menu includes **Resume in Terminal**, select it to continue in {% data variables.copilot.copilot_cli %}. Not every harness or session type provides this action. Otherwise, continue in a supported {% data variables.product.prodname_vscode_shortname %} interface.
 
-To begin a separate terminal conversation, [start a new CLI session](../chat-view.md#start-a-copilot-cli-session). Starting a new CLI session doesn't resume an existing conversation.
+#### Start a {% data variables.copilot.copilot_cli_short %} session
+
+To begin a separate {% data variables.copilot.copilot_cli %} conversation from the editor without resuming an existing session, use one of these options:
+
+* Open the **{% data variables.copilot.copilot_cli %}** terminal profile.
+* Run **Chat: New {% data variables.copilot.copilot_cli_short %} Session** from the Command Palette (`kb(workbench.action.showCommands)`).
+* Enter `copilot` in an integrated terminal.
+
+If the CLI isn't installed, `copilot` offers to install it. You can also add the command to PATH during [macOS configuration](https://code.visualstudio.com/docs/setup/mac#configure-path-with-vs-code) or [Windows setup](https://code.visualstudio.com/docs/setup/windows#set-up-the-copilot-command).
+
+The new session appears in the sessions list. Starting a new CLI session doesn't resume an existing conversation.
 
 ### Continue a CLI session in {% data variables.product.prodname_vscode_shortname %} (Experimental)
 
@@ -110,6 +131,39 @@ To move from local work to cloud execution, [start a separate cloud session](../
 
 For a hands-on walkthrough, [start a task in a cloud session and continue it from a regular terminal with {% data variables.copilot.copilot_cli_short %}](../../cloud-continuity-tutorial.md) `feature(cloud-sessions)`.
 
+### Continue a session on the web or mobile
+
+`feature(continue-on-web-and-mobile)`
+
+Hand off an eligible agent session directly to the browser-based {% data variables.copilot.agents_window %} or GitHub Mobile so you can keep working away from your desktop without manually searching for the host or conversation.
+
+To turn on the handoff controls, open Settings (`kb(workbench.action.openSettings)`) and enable `setting(chat.agentHost.openOnWebAndMobile.enabled)` (off by default).
+
+* **Local sessions on this computer:** Require the installed {% data variables.product.prodname_vscode_shortname %} (not connected to a remote window), `setting(chat.agentHost.githubEnvironments.enabled)`, `setting(chat.remoteAgentHostsEnabled)`, and [{% data variables.copilot.github_environments %}](../remote-agent-sessions.md#github-environments) availability.
+
+* **Cloud sessions:** Require [cloud sessions](../cloud-sandbox-sessions.md#prerequisites) (`setting(chat.agentHost.cloudSandbox.enabled)` and `setting(chat.remoteAgentHostsEnabled)`).
+
+* **Mobile handoff:** Requires GitHub Mobile on iOS or Android, signed in with the same {% data variables.product.prodname_github %} account you use in {% data variables.product.prodname_vscode_shortname %}. The **Continue on Mobile** dialog includes download links if the app isn't installed yet.
+
+You can trigger the handoff from any of these locations:
+
+* **Last completed response toolbar:** Select **Continue on Web** (globe icon) or **Continue on Mobile** (phone icon) after the response's other actions. While a follow-up request runs, these buttons stay visible on the previous completed response and move once the new response finishes.
+
+* **Sessions list and headers:** Select **Continue on** > **Web** or **Continue on** > **Mobile** from the session's context menu in the {% data variables.copilot.agents_window %} or the editor's {% data variables.copilot.chat_view %}, or from the **More Actions** (`...`) menu of the session header or chat editor. For dev tunnel sessions, menus show **Continue on Web** directly.
+
+**Web** is hidden when you're already in the browser-based {% data variables.copilot.agents_window %}, and **Mobile** is hidden in mobile layouts.
+
+Behavior depends on where the session runs:
+
+| Session type | Continue on Web | Continue on Mobile |
+|---|---|---|
+| **Cloud session** `feature(cloud-sessions)` | Opens the cloud task in the browser-based {% data variables.copilot.agents_window %} (`vscode.dev/agents/cloud/<task-id>`, or `insiders.vscode.dev/agents/cloud/<task-id>` in Insiders). | Shows a QR code that opens the task in GitHub Mobile. |
+| **Local session (This Computer)** | Uses this computer's {% data variables.copilot.github_environment %}, or its active dev tunnel if dev tunnel sharing is on instead. If this computer isn't shared yet, {% data variables.product.prodname_vscode_shortname %} prompts to share it as a {% data variables.copilot.github_environment %}. | Prompts to share this computer as a {% data variables.copilot.github_environment %} if it isn't already shared as one, then shows a QR code for GitHub Mobile. |
+| **Remote session via {% data variables.copilot.github_environment %}** `feature(github-environments)` | Opens the host and session in the browser-based {% data variables.copilot.agents_window %}. | Shows a QR code that opens the session in GitHub Mobile. |
+| **Remote session via dev tunnel** | Opens the tunnel host and session in the browser-based {% data variables.copilot.agents_window %}. | Not supported. GitHub Mobile connects through {% data variables.copilot.github_environments %}, not dev tunnels. |
+
+For local or remote-machine sessions, keep the host computer awake, online, and running {% data variables.product.prodname_vscode_shortname %} or its Agent Host while you continue on the web or mobile. If you recently shared your computer and **Continue on Mobile** reports that the session isn't on {% data variables.product.prodname_github %} yet, send another message in the session and try again.
+
 ## Start a new or related conversation
 
 Choose a conversation based on whether you need the discussion so far:
@@ -117,10 +171,11 @@ Choose a conversation based on whether you need the discussion so far:
 | Your goal | Action |
 |---|---|
 | Continue the same task | [Resume the existing conversation](#find-and-resume-a-session). |
+| Stay on the same task with less history | [Compact conversation context](#compact-conversation-context) with `/compact`. |
 | Start related work with fresh context | [Create a nested session](#run-multiple-chats-in-a-session), where supported. |
 | Explore another approach using the discussion so far | [Fork the conversation](#fork-a-chat-session). |
 | Ask a question without adding it to the main conversation | [Start a side chat](#ask-side-questions), where supported. |
-| Begin unrelated work | [Start a new session](#start-an-agent-session). |
+| Begin unrelated work | [Start a new session](#start-an-agent-session), or run `/clear` in the {% data variables.copilot.chat_view %} to archive the current chat and start a new one. |
 
 **IMPORTANT:** Separate conversations don't isolate file changes. Conversations using the same folder or worktree can edit the same files. Choose **New Worktree** for a nested or top-level session, where supported, when changes must stay separate.
 
@@ -264,7 +319,7 @@ Side chats also appear beneath their parent in the sessions list. Use the {% dat
 
 
 
-For optional ways to keep track of work, configure [application icon badges (Preview)](../agents-window-configuration.md#monitor-sessions-from-the-application-icon-preview), the [title-bar status indicator (Experimental)](../chat-view.md#session-status-indicator-experimental), or the [sessions welcome page](../chat-view.md#view-sessions-on-the-welcome-page).
+For optional ways to keep track of work, configure [application icon badges (Preview)](../agents-window-configuration.md#monitor-sessions-from-the-application-icon-preview) or the [title-bar status indicator (Experimental)](../chat-view.md#session-status-indicator-experimental).
 
 To have an agent create sessions, read another conversation's context, or send follow-up messages, see [Coordinate work across sessions with tools](../tools.md#coordinate-work-across-sessions).
 
@@ -283,7 +338,7 @@ For manual compaction in Local, {% data variables.product.prodname_copilot_short
 * Type `/compact`, optionally adding what to retain, such as `/compact focus on the database schema decisions`.
 * Select the context window control, then **Compact Conversation**.
 
-For a fresh conversation instead of a summary, [start a nested session or a new session](#start-a-new-or-related-conversation). Neither clears saved files, custom instructions, or persistent memory. To undo code changes, [review and revert them](../review-code-edits.md).
+For a fresh conversation instead of a summary, [start a nested session or a new session](#start-a-new-or-related-conversation). In the {% data variables.copilot.chat_view %}, you can also enter `/clear` to archive the current chat and immediately open a new chat using the same session target. In the {% data variables.copilot.agents_window %}, select **New Session** to start fresh and **Mark as Done** when you finish the earlier session. None of these actions revert saved files, custom instructions, or persistent memory. To undo code changes, [review and revert them](../review-code-edits.md).
 
 Stable context and forks can preserve prompt caching to reduce cost and latency. Learn about [AI credit usage](../../guides/optimize-usage.md) and use the [Cache Explorer](../../agent-troubleshooting/cache-explorer.md) to investigate cache hits.
 

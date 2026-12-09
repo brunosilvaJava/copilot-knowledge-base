@@ -1,6 +1,6 @@
 # Build with AI in {% data variables.product.prodname_vscode_shortname %}
 
-Use as much or as little AI as your task needs in {% data variables.product.prodname_vscode %}. Get suggestions as you type, collaborate with an agent beside your code, tests, and debugger, or coordinate tasks across projects in the {% data variables.copilot.agents_window %}. Combine these approaches as your work changes.
+Use as much or as little AI as your task needs in {% data variables.product.prodname_vscode %}. Get suggestions as you type, collaborate with an agent beside your code, tests, and debugger, or coordinate concurrent and multi-day tasks in the {% data variables.copilot.agents_window %}. Combine these approaches as your work changes.
 
 Choose models from multiple providers and work with the {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, or {% data variables.product.prodname_openai_codex_short %} agent harness, using a supported account or your own API key. A harness provides the tools and workflow around a model. Customizations and plugins help you tailor agents to your work.
 
@@ -26,6 +26,7 @@ Continuity lets you pick up agent work across supported interfaces without start
 </div>
 
 * **Need to connect an account first:** [Set up {% data variables.product.prodname_copilot %}](https://code.visualstudio.com/docs/setup/copilot) or review [other AI access options](https://code.visualstudio.com/docs/setup/copilot#other-ai-access-options).
+* **Want help as you type without starting a chat:** Try [inline suggestions](https://code.visualstudio.com/docs/editing/ai-powered-suggestions) for code completions and next-edit suggestions directly in the editor.
 * **Prefer to start with your own code:** [Explore a codebase without changing files](guides/explore-a-codebase.md), then verify the explanation against your code.
 * **Have a specific coding task:** [Find a step-by-step guide](guides/overview.md) for bugs, features, testing, refactoring, or customization.
 * **Not sure which AI feature to use:** Check the [AI features cheat sheet](reference/ai-features-cheat-sheet.md#choose-a-feature) to match a task to its feature and first action.
@@ -59,7 +60,7 @@ Switch between different experiences depending on your task, and [continue agent
         <i class="codicon codicon-hubot" aria-hidden="true"></i>
         <div>
             <p><strong>Delegate and coordinate work</strong></p>
-            <p>Assign tasks and manage agent sessions across projects in the {% data variables.copilot.agents_window %}.</p>
+            <p>Juggle concurrent tasks and track multi-day agent sessions within one repository or across projects in the {% data variables.copilot.agents_window %}.</p>
         </div>
     </a>
 </div>
@@ -70,8 +71,8 @@ An [agent](concepts/agents.md) uses a model and tools to find relevant code, mak
 |-----------|----------|-----------------|----------------|
 | [Inline suggestions](https://code.visualstudio.com/docs/editing/ai-powered-suggestions) | Staying in flow while typing completions and next edits. | Active editor file. | Single edit at cursor. |
 | [Inline chat](../chat/inline-chat.md) | Focused edits or terminal commands without leaving your code. | Selected code or active terminal. | One focused prompt at a time. |
-| [{% data variables.copilot.chat_view %}](run/chat-view.md) | Collaborating with an agent beside your editor, debugger, tests, and terminal. | Current workspace. | Supports multiple chats and background sessions. |
-| [{% data variables.copilot.agents_window %}](run/agents-window.md) | Delegating, monitoring, and reviewing agent sessions across repositories. | Multiple projects, worktrees, or remote hosts. | Designed for parallel sessions, worktrees, and PR review. |
+| [{% data variables.copilot.chat_view %}](run/chat-view.md) | Collaborating with an agent beside your editor, debugger, tests, and terminal on focused workspace tasks. | Current workspace. | Supports multiple chats and background sessions. |
+| [{% data variables.copilot.agents_window %}](run/agents-window.md) | Switching between concurrent tasks, tracking ongoing multi-day sessions, and coordinating work across repositories. | One repository, multiple projects, worktrees, or remote hosts. | Designed for parallel sessions, Inbox triage, worktrees, and PR review. |
 
 For routine work, save a prompt as an [automation](run/automations.md). Run it locally on a schedule, or use cloud automations `feature(cloud-automations)` for scheduled or event-triggered repository work that continues while your computer is off. Review a manual run before enabling recurring work.
 
@@ -90,7 +91,7 @@ For a first agent task, [use the quickstart](quickstart.md) without configuring 
 
 ## Continue across interfaces and machines
 
-Continuity means picking up agent work across supported interfaces and machines without starting over. Choose where you interact with an agent while its workspace and execution stay on the host. Session support and requirements differ by harness and destination.
+You don't need remote or cloud setup to start working with agents locally. When you're ready to pick up agent work across supported interfaces and machines without starting over, choose where you interact with an agent while its workspace and execution stay on the host. Session support and requirements differ by harness and destination.
 
 | Where you want to work | Start here |
 |------------------------|------------|
