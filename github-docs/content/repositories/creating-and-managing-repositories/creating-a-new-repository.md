@@ -4,7 +4,7 @@
 > Owners can restrict repository creation permissions in an organization. For more information, see [Restricting Repository Creation In Your Organization](https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization).
 
 > [!TIP]
-> You can also create a repository using the GitHub CLI. For more information, see [`gh repo create`](https://cli.github.com/manual/gh_repo_create) in the GitHub CLI documentation.
+> You can also create a repository using the GitHub CLI. For more information, see [`gh repo create`](https://cli.github.com/manual/gh_repo_create) in the GitHub CLI documentation. With GitHub CLI version 2.107.0 or later, you can create a SHA-256 repository by passing `--hash-algorithm sha256` to `gh repo create`.
 
 ## Creating a new repository from the web UI
 
@@ -44,7 +44,7 @@ If you're importing an existing Git repository, check its hash algorithm before 
 
 
 
-1. Optionally, if you have access to Copilot cloud agent, enter a prompt for Copilot to use to populate your repository. After the repository is created, Copilot will open a draft pull request, write the code requested, then request review from you. For more information, see [About Cloud Agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent).
+1. Optionally, if you have access to Copilot in the cloud, enter a prompt for Copilot to use to populate your repository. After the repository is created, Copilot will open a draft pull request, write the code requested, then request review from you. For more information, see [Copilot On GitHub](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github).
 1. Click **Create repository**.
 
 1. At the bottom of the resulting Quick Setup page, under "Import code from an old repository", you can choose to import a project to your new repository. To do so, click **Import code**.
@@ -70,9 +70,9 @@ If you create an invalid URL using query parameters, or if you don’t have the 
 
 
 
-## Creating a new repository from Copilot Chat
+## Creating a new repository with Copilot
 
-You can create a new repository from Copilot Chat in Visual Studio Code with the Model Context Protocol (MCP). For more information, see [Extend Copilot Chat With MCP](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/extend-copilot-chat-with-mcp).
+You can create a repository by chatting with Copilot in Visual Studio Code using the Model Context Protocol (MCP). For more information, see [Extend Copilot Chat With MCP](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/extend-copilot-chat-with-mcp).
 
 
 ## Further reading
